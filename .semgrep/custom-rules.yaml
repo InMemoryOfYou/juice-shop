@@ -1,0 +1,28 @@
+rules:
+  - id: dangerous-eval-usage
+    patterns:
+      - pattern: eval(...)
+    message: "Обнаружено опасное использование функции eval, которая может приводить к выполнению произвольного кода"
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      category: "security"
+      owasp: "A03:2021-Injection"
+  - id: hardcoded-jwt-secret
+    patterns:
+      - pattern-regex: '(?i)(jwt|secret|key|password)\s*[:=]\s*['''"][^'''"]{10,}['''"]'
+    message: "Обнаружена потенциально хардкоженная секретная строка (JWT secret, API key, password)"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      category: "security"
+      owasp: "A02:2021-Cryptographic Failures"
+  - id: unsafe-inner-html
+    patterns:
+      - pattern: $EL.innerHTML = ...
+    message: "Прямое присвоение innerHTML может привести к XSS-уязвимостям. Используйте textContent или санитизацию."
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      category: "security"
+      owasp: "A03:2021-Injection"
